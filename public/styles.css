@@ -102,4 +102,19 @@ td.path{
     50% {transform: scale(1.1)}
     100% {transform: scale(1.)}
 }
+#board {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+
+/* Desktop only */
+@media (min-width: 768px) {
+    .navbar-custom-flex {
+        display: flex !important;
+        align-items: center;
+        gap: 40px; /* spacing between items */
+    }
+}
 
