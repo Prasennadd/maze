@@ -1,3 +1,6 @@
+*{
+    margin: 0;
+}
 #refresh-button {
     font-size: 20px; /* Define a base font size */
     transition: font-size 0.3s ease;
@@ -88,6 +91,19 @@ td.path{
     }
 
 }
+#start{
+    background-color: #018575;
+}
+
+#closeInstructions:hover
+{
+    outline: none;
+    border-radius: 4px;
+    background-color: #018575;
+}
+#start:hover{
+    background-color: #015dc6;
+}
 .path-cell {
     animation: path 1s ease-in-out forwards;
 }
@@ -118,3 +134,303 @@ td.path{
     }
 }
 
+
+
+/* From Uiverse.io by BHARGAVPATEL1244 */ 
+/* Changed 'button' to '#same' */
+.same {
+ outline: none;
+ cursor: pointer;
+ border: none;
+ padding: 6px 12px;
+ margin: 0;
+ font-family: inherit;
+ font-size: inherit;
+ position: relative;
+ display: inline-block;
+ letter-spacing: 0.05rem;
+ font-weight: 700;
+font-size: 14px;
+ border-radius: 4px;
+ overflow: hidden;
+ background: #018575;
+ color: #9d9d9d;
+}
+
+.same span{
+ position: relative;
+ z-index: 9;
+ transition: color 0.4s;
+}
+
+.same:hover span {
+ color: black;
+}
+
+.same::before,#start::before {
+ position: absolute;
+ top: 0;
+
+ left: 0;
+ width: 100%;
+ height: 100%;
+ z-index: 0;
+}
+
+.same::before {
+ content: "";
+ background: #000;
+ width: 120%;
+ left: -15%;
+
+ transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.same:hover::before{
+ transform: translate3d(100%, 0, 0);
+}
+
+/* ------------------------ */
+
+
+/* Algorithm dropdown items */
+.dropdown-menu li a#bfs,
+.dropdown-menu li a#dfs,.dropdown-menu li a#random-maze ,.dropdown-menu li a#backtracking-maze  {
+    outline: none;
+    cursor: pointer;
+    border: none;
+    
+    padding: 8px 12px;
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #018575;
+    color: #9d9d9d;
+    text-decoration: none;
+    z-index: 1;
+}
+
+/* Keep text above the animation */
+.dropdown-menu li a#bfs,
+.dropdown-menu li a#dfs ,.dropdown-menu li a#random-maze,.dropdown-menu li a#backtracking-maze{
+    isolation: isolate;
+    border-radius: 2px;
+}
+
+/* Animated background */
+.dropdown-menu li a#bfs::before,
+.dropdown-menu li a#dfs::before,.dropdown-menu li a#random-maze::before,.dropdown-menu li a#backtracking-maze::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 120%;
+    height: 100%;
+    left: -10%;
+    background: #000;
+    transform: skew(30deg);
+    transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+    z-index: -1;
+}
+
+/* Hover animation */
+.dropdown-menu li a#bfs:hover::before,
+.dropdown-menu li a#dfs:hover::before ,.dropdown-menu li a#random-maze:hover::before,.dropdown-menu li a#backtracking-maze:hover::before{
+    transform: translate3d(100%, 0, 0);
+}
+
+/* Text hover color */
+.dropdown-menu li a#bfs:hover,
+.dropdown-menu li a#dfs:hover ,.dropdown-menu li a#random-maze:hover,.dropdown-menu li a#backtracking-maze:hover{
+    color: #000;
+    background: #018575;
+}
+
+/* Remove default dropdown hover styling */
+.dropdown-menu li a#bfs:focus,
+.dropdown-menu li a#dfs:focus ,.dropdown-menu li a#random-maze:focus,.dropdown-menu li a#backtracking-maze:focus{
+    background: #018575;
+    color: #000;
+}
+
+
+
+/* From Uiverse.io by Pradeepsaranbishnoi */ 
+.voltage-button {
+  position: relative;
+}
+
+.voltage-button button {
+    height: 50px;
+  color: white;
+   font-family: inherit;
+ font-size: inherit;
+  background: #0D1127;
+  padding: 6px 12px;
+   display: inline-block;
+ letter-spacing: 0.05rem;
+ font-weight: 700;
+  border-radius: 4px;
+  border: none;
+  margin: 0;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.voltage-button button:hover {
+  cursor: pointer;
+  background: #018575;
+  color: white;
+}
+
+.voltage-button button:hover + svg, .voltage-button button:hover + svg + .dots {
+  opacity: 1;
+}
+
+.voltage-button svg {
+  display: block;
+  position: absolute;
+  top: -0.75em;
+  left: -0.25em;
+  width: calc(100% + 0.5em);
+  height: calc(100% + 1.5em);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  transition-delay: 0.1s;
+}
+
+.voltage-button svg path {
+  stroke-dasharray: 100;
+  filter: url("#glow");
+}
+
+.voltage-button svg path.line-1 {
+  stroke: #f6de8d;
+  stroke-dashoffset: 0;
+  animation: spark-1 3s linear infinite;
+}
+
+.voltage-button svg path.line-2 {
+  stroke: #6bfeff;
+  stroke-dashoffset: 500;
+  animation: spark-2 3s linear infinite;
+}
+
+.voltage-button .dots {
+  opacity: 0;
+  transition: opacity 0.3s;
+  transition-delay: 0.4s;
+}
+
+.voltage-button .dots .dot {
+  width: 1rem;
+  height: 1rem;
+  background: white;
+  border-radius: 100%;
+  position: absolute;
+  opacity: 0;
+}
+
+.voltage-button .dots .dot-1 {
+  top: 0;
+  left: 20%;
+  animation: fly-up 3s linear infinite;
+}
+
+.voltage-button .dots .dot-2 {
+  top: 0;
+  left: 55%;
+  animation: fly-up 3s linear infinite;
+  animation-delay: 0.5s;
+}
+
+.voltage-button .dots .dot-3 {
+  top: 0;
+  left: 80%;
+  animation: fly-up 3s linear infinite;
+  animation-delay: 1s;
+}
+
+.voltage-button .dots .dot-4 {
+  bottom: 0;
+  left: 30%;
+  animation: fly-down 3s linear infinite;
+  animation-delay: 2.5s;
+}
+
+.voltage-button .dots .dot-5 {
+  bottom: 0;
+  left: 65%;
+  animation: fly-down 3s linear infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes spark-1 {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes spark-2 {
+  to {
+    stroke-dashoffset: -500;
+  }
+}
+
+@keyframes fly-up {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+  }
+
+  5% {
+    opacity: 1;
+    transform: translateY(-1.5rem) scale(0.4);
+  }
+
+  10%, 100% {
+    opacity: 0;
+    transform: translateY(-3rem) scale(0.2);
+  }
+}
+
+@keyframes fly-down {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+  }
+
+  5% {
+    opacity: 1;
+    transform: translateY(1.5rem) scale(0.4);
+  }
+
+  10%, 100% {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.2);
+  }
+}
+
+
+
+.instructions {
+  position: fixed;          /* floats above the page, takes no layout space */
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;            /* stays on top of everything */
+  padding: 16px 20px;
+  background: #f0f7ff;
+  border: 1px solid #b6d4fe;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  font-family: sans-serif;
+}
+.instructions h3 { margin: 0 0 8px; }
+.instructions ol { margin: 0 0 12px; padding-left: 20px; }
+.instructions.hidden { display: none; }
